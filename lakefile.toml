@@ -1,0 +1,6 @@
+name = "LeanUN"
+defaultTargets = ["LeanUN"]
+
+[[lean_lib]]
+name = "LeanUN"
+roots = ["LeanUN", "Article27", "Panel", "Bridge"]
