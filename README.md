@@ -2,7 +2,33 @@
 
 **When can mandatory abstention change a UN Security Council vote?** LeanUN formalizes voting in the modern 15-member Council. It separates the recorded tally, the duty of a party to a dispute to abstain, and the result if every designated party complies.
 
-The central result is an exact test. For a failed non-procedural ballot with at least nine affirmative votes, compliance turns failure into passage if and only if all three conditions hold.
+## Key findings
+
+### Voting rules and formal proofs
+
+- **Article 27 in Lean 4.** We formalized the rules for procedural and non-procedural votes, the permanent members’ veto and the duty of parties to a dispute to abstain.
+- **An exact test for passage.** We proved [necessary and sufficient conditions](#when-does-compliance-change-the-result) for mandatory abstention to turn a failed non-procedural vote into passage.
+- **Abstention can reverse a result in either direction.** It can remove a decisive veto or cost a proposal its ninth affirmative vote.
+- **Compliance alone cannot prevent deadlock.** A proposal still fails if another permanent member’s negative vote stands or fewer than nine affirmative votes remain.
+
+### Historical analysis
+
+- **69 vetoed draft resolutions.** We examined Security Council votes dating back to 1993 and assessed which Council members might qualify as parties to each dispute.
+- **Six potential reversals.** Under the broadest interpretation tested in the initial analysis, six drafts would have passed if all designated parties had abstained and every other vote had stayed fixed.
+- **Only three cases overlapped.** A second, AI-assisted classification also identified six drafts under the broadest assumptions. Only three appeared in both selections.
+
+### Which cases distinguish competing interpretations?
+
+- **45 combinations produced six outcome patterns.** For the original six cases, we varied the scope of the rule, the test for party status and the treatment of the challenged vote. Under the initial classification, only six distinct sets of drafts would pass.
+- **The tally conceals legal disagreements.** Recording both the duty to abstain and the outcome distinguished 14 patterns where passage alone distinguished six.
+- **Five cases are necessary and sufficient.** A researcher choosing cases in advance needs five of the original six to preserve every distinction between outcomes within each of the 16 classifications tested.
+- **An ordering assumption reduces the minimum to four.** If excluding case 5 from the rule’s scope also requires excluding case 6, four cases suffice across the 12 remaining classifications. No three do.
+
+Lean verifies the consequences of the stated assumptions. The historical classifications remain open to legal review. The public repository includes the [abstract six-case model](PANELS.md) and its proofs. The underlying 69-draft annotations are outside the repository.
+
+## When does compliance change the result?
+
+For a failed non-procedural ballot with at least nine affirmative votes, compliance turns failure into passage if and only if all three conditions hold.
 
 1. The decision falls under Chapter VI or Article 52(3).
 2. Every permanent member voting against the proposal is among the parties required to abstain.
@@ -38,11 +64,11 @@ The [Security Council’s voting guide](https://main.un.org/securitycouncil/en/c
 
 **Scope.** This is a partial formalization of the Charter. Legal basis and party status are inputs. Lean checks what follows from those inputs. It cannot decide which states are parties, who may disregard a ballot, or whether a breach invalidates a vote. Replacing votes is a compliance experiment. Historical decisions retain their recorded status. A missing vote contributes neither support nor a veto in the optional tally model. This convention does not establish compliance by an absent member.
 
-## Which votes distinguish interpretations?
+## How the six-case model works
 
 [Panel.lean](Panel.lean) studies six abstract cases. Three assumptions about scope, five tests of party status and three treatments of the ballot give 45 combinations. Two combinations may produce identical outcomes despite different views of the underlying duty.
 
-A researcher selecting cases before resolving classification disagreements needs **five of six** to preserve every outcome distinction across 16 settings. Under the ordering restriction that excluding case 5 also excludes case 6, **four** suffice across 12 settings. These are minima for this particular family. [Proof guide and parameter table](PANELS.md).
+Cases 3 and 4 always give the same outcome in this model. Either can stand in for the other. Cases 5 and 6 can look equally interchangeable until a classification excludes just one of them. The [proof guide and parameter table](PANELS.md) show why the order of exclusion matters.
 
 [Bridge.lean](Bridge.lean) proves when a single-seat intervention selected by a panel row corresponds to passage. It requires an initially failed ballot, coverage of every permanent negative and enough remaining affirmative votes. The public example uses anonymous coordinates. Historical annotations and the manuscript are outside this repository.
 
