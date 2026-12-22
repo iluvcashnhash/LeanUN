@@ -24,7 +24,7 @@
 - **Five cases are necessary and sufficient.** A researcher choosing cases in advance needs five of the original six to preserve every distinction between outcomes within each of the 16 classifications tested.
 - **An ordering assumption reduces the minimum to four.** If excluding case 5 from the rule’s scope also requires excluding case 6, four cases suffice across the 12 remaining classifications. No three do.
 
-Lean verifies the consequences of the stated assumptions. The historical classifications remain open to legal review. The public repository includes the [abstract six-case model](PANELS.md) and its proofs. The underlying 69-draft annotations are outside the repository.
+Lean verifies the consequences of the stated assumptions. The historical classifications remain open to legal review. The public repository includes the [abstract six-case model](PANELS.md) and its proofs. The [de-identified data for all 69 drafts](data/drafts.csv) and [replication guide](data/README.md) let readers recompute the reported counts.
 
 ## When does compliance change the result?
 
@@ -70,18 +70,22 @@ The [Security Council’s voting guide](https://main.un.org/securitycouncil/en/c
 
 Cases 3 and 4 always give the same outcome in this model. Either can stand in for the other. Cases 5 and 6 can look equally interchangeable until a classification excludes just one of them. The [proof guide and parameter table](PANELS.md) show why the order of exclusion matters.
 
-[Bridge.lean](Bridge.lean) proves when a single-seat intervention selected by a panel row corresponds to passage. It requires an initially failed ballot, coverage of every permanent negative and enough remaining affirmative votes. The public example uses anonymous coordinates. Historical annotations and the manuscript are outside this repository.
+[Bridge.lean](Bridge.lean) proves when a single-seat intervention selected by a panel row corresponds to passage. It requires an initially failed ballot, coverage of every permanent negative and enough remaining affirmative votes. The panel column in the CSV links those six coordinates to the full sample. Source identifiers, narrative annotations and the manuscript remain outside this repository.
 
 ## Reproduce
 
-Install Lean 4.19.0 with Lake. The project uses only the Lean standard library. Python 3.10+ is optional for the independent enumeration.
+Install Lean 4.19.0 with Lake. The project uses only the Lean standard library. Use Python 3.10+ to reproduce the empirical results. No third-party Python packages are required.
 
 ```sh
 git clone https://github.com/iluvcashnhash/LeanUN.git
 cd LeanUN
-lake build
+python3 reproduce.py
+python3 -m unittest -v
 python3 check.py
+lake build
 ```
+
+Start with `results/screens.csv` to compare the two readings. [reproduce.py](reproduce.py) regenerates 2,208 ballot scenarios, 180 fixed-panel profiles and the 16-setting sensitivity analysis. See the [data dictionary](data/README.md) for assumptions and limits of de-identification.
 
 Lake checks [LeanUN](LeanUN.lean), [Article27](Article27.lean), [Panel](Panel.lean) and [Bridge](Bridge.lean). Python checks the panel minima independently using bit masks. It does not validate legal classifications.
 
