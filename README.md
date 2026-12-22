@@ -51,8 +51,8 @@ A researcher selecting cases before resolving classification disagreements needs
 Install Lean 4.19.0 with Lake. The project uses only the Lean standard library. Python 3.10+ is optional for the independent enumeration.
 
 ```sh
-git clone https://github.com/iluvcashnhash/finite-panel-audit.git
-cd finite-panel-audit
+git clone https://github.com/iluvcashnhash/LeanUN.git
+cd LeanUN
 lake build
 python3 check.py
 ```
@@ -61,4 +61,4 @@ Lake checks [LeanUN](LeanUN.lean), [Article27](Article27.lean), [Panel](Panel.le
 
 ## Research notes
 
-The project retains its original repository address for stable links. The panel experiment is a downstream application of the voting model. Keeping legal inputs separate from tally rules allows a researcher to change one interpretation without rewriting the counting proofs. AI assisted with code, documentation and internal checks. This is an independent research project with no UN affiliation.
+The panel experiment is a downstream application of the voting model. Keeping legal inputs separate from tally rules allows a researcher to change one interpretation without rewriting the counting proofs. AI assisted with code, documentation and internal checks. This is an independent research project with no UN affiliation.
